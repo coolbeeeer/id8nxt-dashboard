@@ -37,7 +37,6 @@ export default function App() {
     fetch('/api/daily?' + qs).then(r => r.json()).then(setDaily)
   }, [service, from, to, q])
 
-  // SVG chart geometry, computed from the daily data
   const chart = useMemo(() => {
     const W = 960, H = 260, padL = 48, padB = 28, padT = 12
     const max = Math.max(...daily.map(d => d.errorRate), 0.001) * 1.15
